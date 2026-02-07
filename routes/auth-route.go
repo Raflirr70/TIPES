@@ -15,5 +15,8 @@ func AuthRoute(r *gin.Engine) {
 	authHandler := handler.NewAuthHandler(authService)
 
 	r.POST("/register", authHandler.Register)
+	r.POST("/login", authHandler.Login)
+
+	// r.GET("/test-midlleware", middleware.JWTAuthMiddleware())
 
 }

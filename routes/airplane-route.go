@@ -19,4 +19,5 @@ func AirplaneRoute(r *gin.Engine) {
 		airplane.GET("/", airplaneHandler.Ping)
 		airplane.GET("/:name", airplaneHandler.Ping)
 	}
+
 }
