@@ -2,6 +2,7 @@ package middleware
 
 import (
 	"net/http"
+	"os"
 	"strings"
 
 	"github.com/gin-gonic/gin"
@@ -22,7 +23,7 @@ func JWTAuthMiddleware() gin.HandlerFunc {
 
 		claims := jwt.MapClaims{}
 		token, err := jwt.ParseWithClaims(tokenString, claims, func(token *jwt.Token) (interface{}, error) {
-			return []byte("INIKUNCIJWT"), nil
+			return []byte(os.Getenv("SECRETKEY_JWT")), nil
 		})
 
 		if err != nil || !token.Valid {

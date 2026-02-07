@@ -1,12 +1,13 @@
 package utils
 
 import (
+	"os"
 	"time"
 
 	"github.com/golang-jwt/jwt/v5"
 )
 
-var key = []byte("INIKUNCIJWT")
+var key = []byte(os.Getenv("SECRETKEY_JWT"))
 
 func GenerateJWT(userID uint, email string) (string, error) {
 	claims := jwt.MapClaims{
